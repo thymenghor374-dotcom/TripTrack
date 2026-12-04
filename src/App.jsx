@@ -18,7 +18,7 @@ const App = () => {
         <Routes>
           <Route path='/' element={<TravelLanding/>}/>
           <Route path='/flights' element={<Flights/>}/>
-          <Route path='/hotels' element={<Hotels/>}/>
+          <Route path='/hotel' element={<Hotels/>}/>
           <Route path='/buses' element={<Buses/>}/>
           <Route path='/more/flights' element={<MoreDestination/>}/>
         </Routes>

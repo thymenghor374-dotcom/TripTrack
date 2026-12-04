@@ -4,6 +4,10 @@ import { heading } from '../constants/homeConstants';
 import Field from './Field';
 import { FIELD_DEFS } from '../constants/homeConstants';
 import { Plus } from 'lucide-react';
+import CabinSelector from './CabinSelector';
+import GuestSelector from './GuestSelector';
+import SearchButton from './SearchButton';
+import DatePickerField from './DatePickerField';
 
 const MultiCityFields = () => {
   const [segments, setSegments] = useState([{ id: 1 }, { id: 2 }]);
@@ -19,16 +23,16 @@ const MultiCityFields = () => {
       transition={{ duration: 0.25 }}
       className="flex flex-col gap-4"
     >
-      <AnimatePresence initial={false}>
+      <AnimatePresence initial={false} mode="popLayout">
         {segments.map((seg, i) => (
           <motion.div
             key={seg.id}
             layout
-            initial={{ opacity: 0, height: 0, y: -16 }}
-            animate={{ opacity: 1, height: "auto", y: 0 }}
-            exit={{ opacity: 0, height: 0, y: -16 }}
-            transition={{ duration: 0.35, ease: "easeOut" }}
-            className="overflow-hidden"
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, x: -24 }}
+            transition={{ duration: 0.3, ease: "easeOut" }}
+            className="relative focus-within:z-30"
           >
             <div className="rounded-3xl border border-white/70 bg-white/60 p-4 backdrop-blur-md sm:p-5">
               <div className="mb-4 flex items-center justify-between">
@@ -46,10 +50,14 @@ const MultiCityFields = () => {
                   </motion.button>
                 )}
               </div>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 <Field field={FIELD_DEFS.from} idPrefix={`seg${seg.id}-`} />
                 <Field field={FIELD_DEFS.to} idPrefix={`seg${seg.id}-`} />
-                <Field field={FIELD_DEFS.depart} idPrefix={`seg${seg.id}-`} />
+                <DatePickerField
+                  id={`seg${seg.id}-depart`}
+                  label="Departure"
+                  className="sm:col-span-2 lg:col-span-1"
+                />
               </div>
             </div>
           </motion.div>
@@ -65,9 +73,10 @@ const MultiCityFields = () => {
       >
         <Plus className="h-4 w-4" /> Add Another Flight
       </motion.button>
-      <motion.div layout className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <Field field={FIELD_DEFS.pax} idPrefix="multi-" />
-        <Field field={FIELD_DEFS.class} idPrefix="multi-" />
+      <motion.div layout className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]">
+        <GuestSelector />
+        <CabinSelector />
+        <SearchButton className="sm:col-span-2 lg:col-span-1" />
       </motion.div>
     </motion.div>
   );
