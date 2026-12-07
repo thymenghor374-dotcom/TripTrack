@@ -466,3 +466,11 @@ export const BUNDLE = [
   { icon: Car, title: "Airport Transfer", text: "Private pickup & drop-off" },
   { icon: Ticket, title: "Activities", text: "City tours & river cruises" },
 ];
+
+export const DESTINATIONS = [
+  "Kampot",
+  "Siem Reap",
+  "Battambang",
+  "Kep",
+  "Phnom Penh",
+];

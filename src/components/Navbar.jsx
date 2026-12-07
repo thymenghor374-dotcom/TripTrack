@@ -1,16 +1,26 @@
-import React,{useState} from 'react'
+import React,{useState,useEffect} from 'react'
 import Logo from './Logo';
 import { NAV_LINKS } from '../constants/homeConstants';
 import { Search,Menu } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 import RegisterPopup from './RegisterPopup';
 import LoginPopup from './LoginPopup';
+import LocaleSelector from './LocaleSelector';
 
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
   const [registerOpen,setRegisterOpen] = useState(false);
   const [loginOpen,setLoginOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [locale, setLocale] = useState({ lang: "en", region: "kh", currency: "USD" });
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   return (
     <header className="absolute top-4 left-0 z-50 w-full">
       <nav
@@ -37,9 +47,7 @@ const Navbar = () => {
           </ul>
         </div>
         <div className="hidden items-center gap-3 lg:flex">
-          <button aria-label="Search" className="grid h-10 w-10 place-items-center rounded-full text-white/85 transition-all duration-300 hover:bg-white/15">
-            <Search className="h-5 w-5" />
-          </button>
+          <LocaleSelector value={locale} onApply={setLocale} />
           <button 
             onClick={() => setRegisterOpen(true)}
             className="rounded-full px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-300 hover:text-[#FF6B35]">
