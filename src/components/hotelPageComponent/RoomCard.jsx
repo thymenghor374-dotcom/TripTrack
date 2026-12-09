@@ -9,7 +9,7 @@ import { body,heading } from "../../constants/filterComponent";
 const RoomCard = ({ room }) => {
   const [open, setOpen] = useState(false);
   return (
-    <motion.article
+    <article
       variants={fadeUp}
       className="overflow-hidden rounded-3xl border border-[#E5E7EB] bg-white shadow-sm transition-all duration-300 hover:shadow-2xl"
       style={body}
@@ -206,7 +206,7 @@ const RoomCard = ({ room }) => {
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.article>
+    </article>
   );
 };
 

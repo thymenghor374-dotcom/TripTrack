@@ -6,6 +6,7 @@ import { NavLink } from 'react-router-dom';
 import RegisterPopup from './RegisterPopup';
 import LoginPopup from './LoginPopup';
 import LocaleSelector from './LocaleSelector';
+import { useLocale,localeToCodes,codesToLocale } from '../context/LocaleContext';
 
 
 const Navbar = () => {
@@ -13,7 +14,7 @@ const Navbar = () => {
   const [registerOpen,setRegisterOpen] = useState(false);
   const [loginOpen,setLoginOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [locale, setLocale] = useState({ lang: "en", region: "kh", currency: "USD" });
+  const {locale,setLocale} = useLocale();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -47,7 +48,10 @@ const Navbar = () => {
           </ul>
         </div>
         <div className="hidden items-center gap-3 lg:flex">
-          <LocaleSelector value={locale} onApply={setLocale} />
+          <LocaleSelector
+            value={localeToCodes(locale)}
+            onApply={(data) => setLocale(codesToLocale(data))}
+          />
           <button 
             onClick={() => setRegisterOpen(true)}
             className="rounded-full px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-300 hover:text-[#FF6B35]">

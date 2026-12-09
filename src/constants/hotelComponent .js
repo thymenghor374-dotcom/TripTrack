@@ -75,19 +75,10 @@ export const GALLERY_TABS = Object.keys(GALLERY);
 /* kind: gallery → switches gallery tab · room → scrolls to rooms · amenity → scrolls to amenities · info → tooltip only */
 export const CHIPS = [
   { id: "luxury", emoji: "⭐", label: "Luxury", kind: "gallery", target: "luxury" },
-  { id: "bestseller", emoji: "🔥", label: "Best Seller", kind: "info", tip: "One of the most booked hotels this month." },
-  { id: "favorite", emoji: "🏆", label: "Guest Favorite", kind: "info", tip: "Highly rated by previous guests." },
-  { id: "premium", emoji: "💎", label: "Premium Hotel", kind: "info", tip: "Selected for its luxury facilities and exceptional service." },
   { id: "cancel", emoji: "✅", label: "Free Cancellation", kind: "room", target: "Free Cancellation" },
   { id: "breakfast", emoji: "🍳", label: "Breakfast Included", kind: "room", target: "Breakfast Included" },
-  { id: "shuttle", emoji: "🚐", label: "Airport Shuttle", kind: "amenity", target: "Airport Transfer" },
   { id: "pool", emoji: "🏊", label: "Infinity Pool", kind: "gallery", target: "pool" },
   { id: "spa", emoji: "💆", label: "Spa & Wellness", kind: "gallery", target: "spa" },
-  { id: "gym", emoji: "🏋️", label: "Fitness Center", kind: "amenity", target: "Fitness Center" },
-  { id: "wifi", emoji: "📶", label: "Free Wi-Fi", kind: "amenity", target: "Free Wi-Fi" },
-  { id: "family", emoji: "👨‍👩‍👧", label: "Family Friendly", kind: "info", tip: "Family rooms, a kids club and a children’s pool on site." },
-  { id: "couples", emoji: "❤️", label: "Great for Couples", kind: "info", tip: "Romantic suites, riverside dining and couples spa treatments." },
-  { id: "eco", emoji: "🌿", label: "Eco Friendly", kind: "info", tip: "Solar hot water, refillable amenities and local sourcing." },
   { id: "rooftop", emoji: "🍸", label: "Rooftop Bar", kind: "gallery", target: "rooftop" },
   { id: "ocean", emoji: "🌅", label: "Ocean View", kind: "gallery", target: "ocean" },
   { id: "city", emoji: "🌇", label: "City View", kind: "gallery", target: "city" },
@@ -465,12 +456,4 @@ export const BUNDLE = [
   { icon: Hotel, title: "Hotel", text: "Lumière Riverside, your room" },
   { icon: Car, title: "Airport Transfer", text: "Private pickup & drop-off" },
   { icon: Ticket, title: "Activities", text: "City tours & river cruises" },
-];
-
-export const DESTINATIONS = [
-  "Kampot",
-  "Siem Reap",
-  "Battambang",
-  "Kep",
-  "Phnom Penh",
 ];
