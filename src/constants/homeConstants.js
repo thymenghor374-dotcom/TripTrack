@@ -33,6 +33,10 @@ import hotel1 from "../assets/images/hotel1.jpg";
 import hotel2 from "../assets/images/hotel2.jpg";
 import hotel3 from "../assets/images/hotel3.jpg";
 import hotel4 from "../assets/images/hotel4.jpg";
+import bus1 from "../assets/images/bus1.jpg";
+import bus2 from "../assets/images/bus2.jpg";
+import bus3 from "../assets/images/bus3.jpg";
+
 
 const img = (id, w = 2400) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
@@ -47,6 +51,10 @@ export const IMAGEOFFLIGHT = {
 
 export const IMAGEOFHOTEL = {
   hotels: [hotel1, hotel2, hotel3, hotel4],
+};
+
+export const IMAGEOFBUS = {
+  buses: [bus1,bus2,bus3]
 };
 
 export const FIELDS = {
