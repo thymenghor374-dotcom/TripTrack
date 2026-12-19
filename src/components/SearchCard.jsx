@@ -2,14 +2,18 @@ import React,{useState} from 'react'
 import { body,TABS } from '../constants/homeConstants';
 import StickySearch from './hotelPageComponent/StickySearch';
 import FlightSearch from './FlightSearch';
+import BusSearchCard from './busPageComponent/BusSearchCard';
 
 
-const SearchCard = () => {
+const SearchCard = (onSearch, floating = false) => {
   const [active, setActive] = useState("Flights");
   
    return (
     <div
-      className="relative z-10 mx-auto -mt-36 max-w-7xl px-6 lg:px-12"
+      className={floating
+        ? "relative z-10 mx-auto -mt-36 max-w-7xl px-6 lg:px-12" :
+          "relative z-20 mx-auto max-w-7xl px-6 lg:px-12"
+      }
       style={body}
     >
       <div className="rounded-[2rem] border border-white/60 bg-white/80 p-6 shadow-2xl backdrop-blur-xl lg:p-8">
@@ -46,7 +50,7 @@ const SearchCard = () => {
         {/* SEARCH CONTENT */}
         <div>
           {active === "Flights" && (
-            <FlightSearch />
+            <FlightSearch onSearch={onSearch}/>
           )}
 
           {active === "Hotels" && (
@@ -54,7 +58,7 @@ const SearchCard = () => {
           )}
 
           {active === "Bus" && (
-            <BusSearch />
+            <BusSearchCard embedded/>
           )}
 
           {active === "Activities" && (

@@ -4,6 +4,9 @@ import { useDismiss,fieldBox,fieldState,labelCls } from '../constants/flightDate
 import FieldWrap from './FieldWrap';
 import IconChip from './IconChip';
 import { Users,ChevronDown } from 'lucide-react';
+import Popup from './Popup';
+import CounterRow from './CounterRow';
+import DoneButton from './DoneButton';
 
 const GuestSelector = ({ className = "" }) => {
   const [open, setOpen] = useState(false);

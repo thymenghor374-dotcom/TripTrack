@@ -4,6 +4,10 @@ import CountryCard from './CountryCard';
 import { COUNTRIES } from '../constants/homeConstants';
 import { motion } from 'framer-motion';
 import { heading,stagger } from '../constants/homeConstants';
+import FlightSearchSwitcher from './FlightSearchSwitcher';
+import { SEARCH_SUMMARIES } from '../constants/moreDestinationConstant';
+import SearchCard from './SearchCard';
+
 
 const MoreDestination = () => {
   return (
@@ -19,6 +23,23 @@ const MoreDestination = () => {
         >
           Explore everywhere in <span className="text-[#FF6B35]">December</span>
         </motion.h2>
+
+        <div className="mt-8 mb-14">
+          <FlightSearchSwitcher
+            summary={SEARCH_SUMMARIES[0]}
+            initiallySearched={true}
+          >
+            {({ markSearched }) => (
+              <SearchCard
+                onSearch={() => {
+                  markSearched();
+                }}
+                flaoting={false}
+              />
+            )}
+          </FlightSearchSwitcher>
+        </div>
+
         <div className="mt-8 mb-14">
           <FilterBar />
         </div>
@@ -29,11 +50,12 @@ const MoreDestination = () => {
           viewport={{ once: true, margin: "-80px" }}
           className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
         >
-          {COUNTRIES.map((c) => <CountryCard key={c.name} c={c} />)}
+          {COUNTRIES.map((c) => (
+            <CountryCard key={c.name} c={c} />
+          ))}
         </motion.div>
       </div>
     </section>
-    
   );
 }
 

@@ -5,7 +5,7 @@ import SingleTripFields from './SingleTripFields';
 import MultiCityFields from './MultiCityFields';
 import { AnimatePresence } from 'framer-motion';
 
-const FlightSearch = () => {
+const FlightSearch = (onSearch) => {
   const [trip, setTrip] = useState("return");
   return (
     <div>
@@ -17,7 +17,7 @@ const FlightSearch = () => {
         {trip === "multi-city" ? (
           <MultiCityFields key="multi" />
         ) : (
-          <SingleTripFields key="single" oneWay={trip === "one-way"} />
+          <SingleTripFields key="single" oneWay={trip === "one-way"} onSearch={onSearch}/>
         )}
       </AnimatePresence>
     </div>

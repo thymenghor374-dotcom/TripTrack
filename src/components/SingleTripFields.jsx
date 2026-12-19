@@ -1,21 +1,23 @@
-import React,{useState} from 'react'
-import { motion,AnimatePresence } from 'framer-motion';
-import Field from './Field';
-import { FIELD_DEFS } from '../constants/homeConstants';
-import DatePickerField from './DatePickerField';
-import GuestSelector from './GuestSelector';
-import CabinSelector from './CabinSelector';
-import SearchButton from './SearchButton';
-import { fmtDate } from '../constants/flightDatePicker';
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import Field from "./Field";
+import { FIELD_DEFS } from "../constants/homeConstants";
+import DatePickerField from "./DatePickerField";
+import GuestSelector from "./GuestSelector";
+import CabinSelector from "./CabinSelector";
+import SearchButton from "./SearchButton";
+import { fmtDate } from "../constants/flightDatePicker";
 
-const SingleTripFields = ({ oneWay }) => {
+const SingleTripFields = ({ oneWay, onSearch }) => {
   const [depart, setDepart] = useState(null);
   const [ret, setRet] = useState(null);
   const [open, setOpen] = useState(null);
   const openField = oneWay && open === "return" ? null : open;
   const summary = [
     { label: "Departure", value: depart ? fmtDate(depart) : "Select date" },
-    ...(oneWay ? [] : [{ label: "Return", value: ret ? fmtDate(ret) : "Select date" }]),
+    ...(oneWay
+      ? []
+      : [{ label: "Return", value: ret ? fmtDate(ret) : "Select date" }]),
   ];
 
   const pickDepart = (d) => {
@@ -84,11 +86,14 @@ const SingleTripFields = ({ oneWay }) => {
           </AnimatePresence>
           <GuestSelector />
           <CabinSelector />
-          <SearchButton className={oneWay ? "" : "sm:col-span-2 lg:col-span-1"} />
+          <SearchButton
+            className={oneWay ? "" : "sm:col-span-2 lg:col-span-1"}
+            onClick={onSearch}
+          />
         </motion.div>
       </motion.div>
     </motion.div>
   );
-}
+};
 
-export default SingleTripFields
+export default SingleTripFields;

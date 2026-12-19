@@ -1,6 +1,7 @@
 import React from 'react'
 import CounterButton from './CounterButton';
 import { motion,AnimatePresence } from 'framer-motion';
+import { heading } from '../constants/filterComponent';
 
 const CounterRow = ({ title, description, value, min, max, onChange }) => {
   return (
